@@ -1,0 +1,3 @@
+{"timestamp": "2026-03-28T02:50:17.620686Z", "organizacion": {"nombre": "Erick", "siglas": "sjsj", "pais": "Taiwan", "capital": "Taipei", "bandera": "https://flagcdn.com/w320/tw.png", "moneda": "TWD - New Taiwan dollar"}}
+{"timestamp": "2026-03-28T03:05:12.675857Z", "organizacion": {"nombre": "Organizacion de Naciones Unidas", "siglas": "ONU", "pais": "Mexico", "capital": "Mexico City", "bandera": "https://flagcdn.com/w320/mx.png", "moneda": "MXN - Mexican peso"}}
+{"timestamp": "2026-03-28T03:06:08.614397Z", "organizacion": {"nombre": "Organizacion Mundial de la Salud", "siglas": "OMS", "pais": "Mexico", "capital": "Mexico City", "bandera": "https://flagcdn.com/w320/mx.png", "moneda": "MXN - Mexican peso"}}

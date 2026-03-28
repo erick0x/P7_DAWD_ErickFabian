@@ -1,0 +1,152 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{float}
+\usepackage{enumitem}
+
+% Configuración de página
+\geometry{a4paper, margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+% Configuración de encabezados
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Práctica 7 HTTP}
+\lhead{Organizaciones Internacionales}
+\cfoot{\thepage}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+        \begin{tabular}{@{}p{0.3\textwidth}@{}p{0.4\textwidth}@{}p{0.3\textwidth}@{}}
+            \includegraphics[width=0.2\textwidth]{logo_unam.png} & &
+            \includegraphics[width=0.2\textwidth]{logo_iimas.png}
+        \end{tabular}
+    \end{center}
+    
+    \vspace*{1cm}
+    \begin{center}
+        {\Huge \textbf{Universidad Nacional Autónoma de México}}\\[0.5cm]
+        {\Large \textbf{Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas}}\\[2cm]
+        {\huge \textbf{Práctica 7}}\\[0.5cm]
+        {\LARGE HTTP y APIs en Angular}\\[1.5cm]
+        {\Large \textbf{Alumno:}}\\[0.3cm]
+        {\Large Erick José Fabián Sandoval}\\[1cm]
+        {\Large \textbf{Asignatura:}}\\[0.3cm]
+        {\Large Desarrollo de Aplicaciones Web D.}\\[1cm]
+        {\Large \textbf{Profesor:}}\\[0.3cm]
+        {\Large Israel Sandoval Grajeda}\\[1.5cm]
+        {\Large \textbf{Grupo:}}\\[0.3cm]
+        {\Large 4CM2}\\[2cm]
+        \vfill
+        {\large \today}
+    \end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introducción}
+Esta práctica consiste en construir una aplicación Angular que capture organizaciones internacionales y una API en Python que guarde esos registros en un archivo de texto. La aplicación utiliza la API pública de \url{https://restcountries.com/} para obtener información del país seleccionado.
+
+\section{Objetivos}
+\begin{itemize}[leftmargin=*]
+    \item Crear un formulario Angular con los campos solicitados.
+    \item Consumir la API de Rest Countries con \texttt{HttpClient}.
+    \item Autocompletar capital, bandera y moneda al elegir un país.
+    \item Enviar el formulario a una API Python para almacenar los datos.
+    \item Documentar la práctica con explicaciones claras.
+\end{itemize}
+
+\section{Descripción general}
+La solución se dividió en dos partes principales:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Frontend Angular:} formulario, carga de países y envío de datos.
+    \item \textbf{Backend Python:} API Flask para recibir los registros y guardarlos en un archivo.
+\end{itemize}
+
+\section{Frontend}
+El formulario captura los datos de la organización y usa un servicio para obtener la lista de países. Al seleccionar un país, la aplicación carga automáticamente la capital, la bandera y la moneda asociadas.
+
+\subsection{Servicios HTTP}
+Se implementaron dos servicios en Angular:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Servicio de países:} obtiene la lista de países y consulta el país elegido.
+    \item \textbf{Servicio de guardado:} envía el objeto completo al backend Python.
+\end{itemize}
+
+\section{Backend}
+La API en Python utiliza Flask y CORS. Recibe los datos mediante un endpoint \texttt{/guardar} y los almacena en \texttt{organizaciones.txt} con marca de tiempo.
+
+\section{Ejecución}
+Pasos para correr la práctica:
+\begin{enumerate}[leftmargin=*]
+    \item Instalar dependencias Python: \texttt{pip install -r requirements.txt}
+    \item Arrancar la API: \texttt{python api.py}
+    \item Arrancar Angular: \texttt{npm start}
+\end{enumerate}
+
+\section{Resultados}
+La aplicación funciona de la siguiente manera:
+\begin{itemize}[leftmargin=*]
+    \item Se carga la lista de países desde \url{https://restcountries.com/}.
+    \item El usuario selecciona un país en el formulario.
+    \item Capital, bandera y moneda se autocompletan.
+    \item Al guardar, los datos se envían al backend y se almacenan en un archivo.
+\end{itemize}
+
+\section{Capturas de pantalla}
+A continuación se incluyen las capturas con nombres de archivo de \texttt{1.png} a \texttt{7.png}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{1.png}
+    \caption{Formulario Angular vacío antes de capturar datos}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2.png}
+    \caption{Lista de países disponible para seleccionar}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{3.png}
+    \caption{Ejemplo de país 1 con bandera}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{4.png}
+    \caption{Ejemplo de país 2 con bandera}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{5.png}
+    \caption{Ejemplo de país 3 con bandera}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{6.png}
+    \caption{API Python corriendo en localhost:5000}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{7.png}
+    \caption{Archivo \texttt{organizaciones.txt} con los registros guardados}
+\end{figure}
+
+\section{Conclusiones}
+Se cumplió con los requisitos de la práctica 7 HTTP: se creó un formulario Angular que consume una API externa, completa datos adicionales del país y envía los registros a una API Python para su almacenamiento. La práctica demuestra una integración básica pero funcional entre frontend y backend.
+
+\end{document}

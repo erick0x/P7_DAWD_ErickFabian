@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <h2>Registro de Organización</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+
+    <div class="mb-2">
+      <input class="form-control" placeholder="Nombre" formControlName="nombre">
+    </div>
+
+    <div class="mb-2">
+      <input class="form-control" placeholder="Siglas" formControlName="siglas">
+    </div>
+
+    <div class="mb-2">
+      <select class="form-control" formControlName="pais"
+              (change)="seleccionarPais($any($event.target).value)">
+        <option value="">Seleccione un país</option>
+        <option *ngFor="let p of paises" [value]="p.name.common">
+          {{p.name.common}}
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-2" *ngIf="loading">
+      <small>Cargando datos del país...</small>
+    </div>
+
+    <div class="mb-2">
+      <input class="form-control" placeholder="Capital" formControlName="capital" readonly>
+    </div>
+
+    <div class="mb-2">
+      <input class="form-control" placeholder="Moneda" formControlName="moneda" readonly>
+    </div>
+
+    <div class="mb-2">
+      <img *ngIf="form.value.bandera" [src]="form.value.bandera" width="120">
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="submitting || form.invalid">
+      {{ submitting ? 'Guardando...' : 'Guardar' }}
+    </button>
+
+  </form>
+</div>
